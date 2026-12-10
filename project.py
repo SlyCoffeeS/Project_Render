@@ -20,15 +20,7 @@ def index():
     status_message = session.pop("status_message", "Roll number")
     won = session.pop("won", False)
 
-    return send_from_directory(
-        "static",
-        "index.html",
-        position=position,
-        status_message=status_message,
-        won=won,
-        teleports=TELEPORTS,
-        game_over_squares=GAME_OVER_SQUARES,
-    )
+    return send_from_directory("static", "index.html")
 
 @app.route("/<path:filename>")
 def serve_static(filename):
