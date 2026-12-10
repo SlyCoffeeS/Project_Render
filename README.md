@@ -12,6 +12,8 @@ Built with plain **HTML, CSS and JavaScript**. No server, framework or install i
 4. Reach **square 30** to win. You must land on 30 **exactly**. If your roll takes you past 30, you stay where you are and roll again.
 5. After winning, your name and number of moves are saved. **Fewer moves is better.**
 
+6. Server is live on https://project-render-nvkw.onrender.com/
+
 ### Special squares
 
 | Square | What happens |
