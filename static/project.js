@@ -91,7 +91,7 @@ function initGame() {
       if (isCurrent) {
         const token = document.createElement("img");
         token.className = "player-token"; /*positioning and pixel styling*/
-        token.src = "assets/Warrior_Idle_01.png"; 
+        token.src = "/static/assets/Warrior_Idle_01.png"; 
         token.alt = "Player character";
         box.appendChild(token); /*Places character on current square*/
       }

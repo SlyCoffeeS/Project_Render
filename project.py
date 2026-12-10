@@ -1,6 +1,6 @@
 import os
 import random
-from flask import Flask, render_template, redirect, url_for, session
+from flask import Flask, send_from_directory, redirect, url_for, session
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-gold-rush-key")
@@ -20,7 +20,8 @@ def index():
     status_message = session.pop("status_message", "Roll number")
     won = session.pop("won", False)
 
-    return render_template(
+    return send_from_directory(
+        "static",
         "index.html",
         position=position,
         status_message=status_message,
@@ -28,6 +29,10 @@ def index():
         teleports=TELEPORTS,
         game_over_squares=GAME_OVER_SQUARES,
     )
+
+@app.route("/<path:filename>")
+def serve_static(filename):
+    return send_from_directory("static", filename)
 
 
 @app.route("/roll", methods=["POST"])
@@ -68,7 +73,7 @@ def reset_game():
 
 @app.route("/gameover")
 def game_over():
-    return render_template("gameover.html")
+    return send_from_directory("gameover.html")
 
 
 if __name__ == "__main__":
